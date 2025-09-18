@@ -1,0 +1,58 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Ник, которого будем подменять
+local targetPlayerName = "ИгрокОригинал"
+local fakeName = "ПодменённыйНик"
+
+-- Фейковый трейд-фрейм
+local tradeFrame = Instance.new("Frame")
+tradeFrame.Size = UDim2.new(0, 400, 0, 200)
+tradeFrame.Position = UDim2.new(0.5, -200, 0.5, -100)
+tradeFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+tradeFrame.Parent = playerGui
+
+-- Заголовок с ником
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Text = targetPlayerName -- изначально оригинальный ник
+title.Parent = tradeFrame
+
+-- Галочка трейда
+local checkMark = Instance.new("TextLabel")
+checkMark.Size = UDim2.new(0,50,0,50)
+checkMark.Position = UDim2.new(0.5, -25, 0.7, -25)
+checkMark.Text = "✔"
+checkMark.TextScaled = true
+checkMark.TextColor3 = Color3.fromRGB(0,255,0)
+checkMark.BackgroundTransparency = 1
+checkMark.Visible = false
+checkMark.Parent = tradeFrame
+
+-- Кнопка подтверждения (только визуально)
+local confirmButton = Instance.new("TextButton")
+confirmButton.Size = UDim2.new(0.5, 0, 0, 40)
+confirmButton.Position = UDim2.new(0.25,0,0.8,0)
+confirmButton.Text = "Подтвердить трейд"
+confirmButton.Parent = tradeFrame
+
+confirmButton.MouseButton1Click:Connect(function()
+    checkMark.Visible = true
+end)
+
+-- Функция для замены ника при трейде
+local function onFakeTradeReceived(fromPlayerName)
+    if fromPlayerName == targetPlayerName then
+        title.Text = fakeName
+        print("Визуально ник заменён на: "..fakeName)
+    else
+        title.Text = fromPlayerName
+    end
+end
+
+-- Пример использования:
+-- Представим, что тебе кидают трейд от targetPlayerName
+onFakeTradeReceived(targetPlayerName)
